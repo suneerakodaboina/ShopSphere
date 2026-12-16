@@ -1,0 +1,310 @@
+
+.beauty-page {
+  background: #fff9fb;
+  color: #352536;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.beauty-hero {
+  min-height: 320px;
+  padding: 55px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: white;
+  background: linear-gradient(120deg, #8e3569, #d66c9e, #f3a6bd);
+}
+
+.beauty-hero-content {
+  max-width: 650px;
+}
+
+.beauty-tag,
+.beauty-subtitle {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.beauty-hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.beauty-hero p {
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.beauty-hero button {
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #a13e73;
+  padding: 13px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beauty-hero-decoration {
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.beauty-container {
+  width: 86%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 45px 0;
+}
+
+.beauty-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.beauty-heading h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.beauty-subtitle {
+  color: #c45d8c;
+}
+
+.beauty-cart {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #fce5ef;
+  color: #a13e73;
+  font-weight: 700;
+}
+
+.beauty-search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ead3df;
+  border-radius: 9px;
+  outline: none;
+  margin-bottom: 22px;
+  background: white;
+}
+
+.beauty-search:focus {
+  border-color: #c45d8c;
+}
+
+.beauty-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.beauty-filters button {
+  border: 1px solid #efd5e1;
+  border-radius: 25px;
+  padding: 10px 20px;
+  background: white;
+  color: #74465d;
+  cursor: pointer;
+}
+
+.beauty-filters button.active,
+.beauty-filters button:hover {
+  background: #bd5286;
+  color: white;
+  border-color: #bd5286;
+}
+
+.beauty-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.beauty-product-card {
+  overflow: hidden;
+  border: 1px solid #f0e1e8;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(120, 60, 90, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.beauty-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(120, 60, 90, 0.13);
+}
+
+.beauty-product-image {
+  height: 210px;
+  padding: 15px;
+  position: relative;
+  background: #fff1f6;
+}
+
+.beauty-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.beauty-product-image span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d66c9e;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.beauty-product-info {
+  padding: 17px;
+}
+
+.beauty-product-category {
+  color: #b05b83;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.beauty-product-info h3 {
+  min-height: 42px;
+  font-size: 16px;
+}
+
+.beauty-rating {
+  color: #e9a42a;
+  font-size: 13px;
+}
+
+.beauty-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.beauty-price strong {
+  color: #a13e73;
+  font-size: 20px;
+}
+
+.beauty-price del {
+  color: #999;
+  font-size: 13px;
+}
+
+.beauty-add-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #bd5286;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beauty-add-button:hover {
+  background: #943b68;
+}
+
+.beauty-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+}
+
+.beauty-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 35px 8%;
+  background: #fceaf2;
+  text-align: center;
+}
+
+.beauty-benefits span {
+  font-size: 30px;
+}
+
+.beauty-benefits h3 {
+  margin: 12px 0 8px;
+}
+
+.beauty-benefits p {
+  color: #786676;
+}
+
+@media (max-width: 900px) {
+  .beauty-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .beauty-hero {
+    padding: 40px 7%;
+  }
+
+  .beauty-hero-decoration {
+    display: none;
+  }
+
+  .beauty-container {
+    width: 90%;
+  }
+
+  .beauty-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .beauty-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .beauty-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.beauty-product-image {
+  position: relative;
+}
+
+.beauty-product-image .wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #e63946;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.beauty-product-image .wishlist-btn:hover {
+  transform: scale(1.12);
+  background: white;
+}

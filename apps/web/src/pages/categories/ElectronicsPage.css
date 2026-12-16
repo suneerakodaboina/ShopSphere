@@ -1,0 +1,461 @@
+
+/* =================================
+   ELECTRONICS PAGE
+================================= */
+
+.electronics-page {
+  min-height: 100vh;
+  padding: 50px 6%;
+  background: #f7f8fc;
+  color: #202638;
+  font-family: Arial, sans-serif;
+}
+
+/* =================================
+   HEADING SECTION
+================================= */
+
+.electronics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.electronics-eyebrow {
+  display: inline-block;
+  color: #f97316;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.electronics-heading h1 {
+  font-size: 38px;
+  margin: 0 0 12px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #182033;
+}
+
+.electronics-heading p {
+  color: #737b8c;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* =================================
+   CART
+================================= */
+
+.electronics-cart {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  padding: 17px 24px;
+  border-radius: 14px;
+  border: 1px solid #e9ebf1;
+  box-shadow: 0 5px 20px rgba(25, 35, 55, 0.05);
+  transition: 0.25s ease;
+}
+
+.electronics-cart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(25, 35, 55, 0.09);
+}
+
+.cart-icon {
+  font-size: 28px;
+}
+
+.cart-label {
+  display: block;
+  color: #8991a2;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.electronics-cart strong {
+  font-size: 16px;
+  color: #202638;
+}
+
+/* =================================
+   CATEGORY AND SEARCH TOOLBAR
+================================= */
+
+.electronics-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid #e9ebf1;
+  margin-bottom: 42px;
+  box-shadow: 0 4px 18px rgba(25, 35, 55, 0.035);
+}
+
+.electronics-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-btn {
+  border: 1px solid #e5e7ed;
+  background: #ffffff;
+  color: #606a7b;
+  padding: 11px 19px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.category-btn:hover {
+  border-color: #f97316;
+  color: #f97316;
+  background: #fff7f1;
+}
+
+.category-btn.active {
+  background: #f97316;
+  color: #ffffff;
+  border-color: #f97316;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.electronics-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f9fc;
+  border: 1px solid #e5e8ef;
+  border-radius: 25px;
+  padding: 0 17px;
+  min-width: 260px;
+  transition: 0.25s ease;
+}
+
+.electronics-search:focus-within {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+
+.electronics-search span {
+  color: #f97316;
+  font-size: 21px;
+}
+
+.electronics-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 0;
+  width: 100%;
+  font-size: 14px;
+  color: #202638;
+}
+
+.electronics-search input::placeholder {
+  color: #a0a6b3;
+}
+
+/* =================================
+   PRODUCTS HEADING
+================================= */
+
+.products-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.products-heading h2 {
+  font-size: 25px;
+  margin: 0 0 7px;
+  color: #202638;
+  font-weight: 750;
+}
+
+.products-heading p {
+  color: #8991a2;
+  margin: 0;
+  font-size: 14px;
+}
+
+.products-heading > span {
+  color: #f97316;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =================================
+   PRODUCT GRID
+================================= */
+
+.electronics-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.electronics-product-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #eaecf2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 12px rgba(25, 35, 55, 0.035);
+}
+
+.electronics-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(25, 35, 55, 0.10);
+  border-color: #f2d7c5;
+}
+
+/* =================================
+   PRODUCT IMAGE
+================================= */
+
+.product-image-area {
+  height: 245px;
+  background: #f4f6fa;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.product-image-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.4s ease;
+}
+
+.electronics-product-card:hover .product-image-area img {
+  transform: scale(1.06);
+}
+
+.product-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #fff0e5;
+  color: #e96816;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+/* =================================
+   WISHLIST HEART BUTTON
+================================= */
+
+.product-image-area .wishlist-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #e34b5f;
+  font-size: 25px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.product-image-area .wishlist-btn:hover {
+  transform: scale(1.12);
+  background: #fff0f2;
+}
+
+.product-image-area .wishlist-btn:focus-visible {
+  outline: 3px solid rgba(249, 115, 22, 0.35);
+  outline-offset: 3px;
+}
+
+/* =================================
+   PRODUCT DETAILS
+================================= */
+
+.product-details {
+  padding: 22px;
+}
+
+.product-category {
+  color: #f97316;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin: 0 0 9px;
+}
+
+.product-details h3 {
+  font-size: 17px;
+  margin: 8px 0 12px;
+  color: #202638;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.product-rating {
+  color: #858c9b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =================================
+   PRICE AND ADD TO CART
+================================= */
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.product-bottom strong {
+  font-size: 19px;
+  color: #202638;
+  white-space: nowrap;
+}
+
+.product-bottom button {
+  background: #f97316;
+  border: none;
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.product-bottom button:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(249, 115, 22, 0.2);
+}
+
+.product-bottom button:active {
+  transform: scale(0.97);
+}
+
+/* =================================
+   EMPTY SEARCH RESULTS
+================================= */
+
+.no-products {
+  color: #858c9b;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+  .electronics-page {
+    padding: 40px 4%;
+  }
+
+  .electronics-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .electronics-page {
+    padding: 30px 4%;
+  }
+
+  .electronics-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .electronics-heading h1 {
+    font-size: 31px;
+  }
+
+  .electronics-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .electronics-search {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .electronics-categories {
+    gap: 8px;
+  }
+
+  .category-btn {
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .electronics-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-image-area {
+    height: 220px;
+  }
+
+  .product-details {
+    padding: 18px;
+  }
+
+  .electronics-cart {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .electronics-heading h1 {
+    font-size: 27px;
+  }
+}

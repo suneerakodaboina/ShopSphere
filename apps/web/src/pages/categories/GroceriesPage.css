@@ -1,0 +1,309 @@
+
+.groceries-page {
+  min-height: 100vh;
+  background: #f7faf5;
+  color: #26372a;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.groceries-hero {
+  min-height: 320px;
+  padding: 55px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: white;
+  background: linear-gradient(120deg, #174c32, #398d54, #8acb75);
+}
+
+.groceries-hero-content {
+  max-width: 620px;
+}
+
+.groceries-hero-content > span,
+.groceries-heading > div:first-child > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.groceries-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.groceries-hero p {
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.groceries-hero button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #28633e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.groceries-hero-decoration {
+  text-align: center;
+  font-size: 40px;
+}
+
+.groceries-hero-decoration h2 {
+  font-size: 27px;
+}
+
+.groceries-container {
+  width: 86%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 45px 0;
+}
+
+.groceries-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.groceries-heading > div:first-child > span {
+  color: #438b54;
+}
+
+.groceries-heading h2 {
+  font-size: 29px;
+  margin: 8px 0;
+}
+
+.groceries-cart {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #e6f2e5;
+  color: #28633e;
+  font-weight: 700;
+}
+
+.groceries-search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce8da;
+  border-radius: 9px;
+  outline: none;
+  margin-bottom: 22px;
+  background: white;
+}
+
+.groceries-search:focus {
+  border-color: #438b54;
+}
+
+.groceries-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.groceries-filters button {
+  padding: 10px 20px;
+  border: 1px solid #dce8da;
+  border-radius: 25px;
+  background: white;
+  color: #45614a;
+  cursor: pointer;
+}
+
+.groceries-filters button.active,
+.groceries-filters button:hover {
+  background: #398d54;
+  border-color: #398d54;
+  color: white;
+}
+
+.groceries-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.groceries-product-card {
+  overflow: hidden;
+  border: 1px solid #e8eee5;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(35, 80, 45, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.groceries-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(35, 80, 45, 0.12);
+}
+
+.groceries-product-image {
+  position: relative;
+  height: 210px;
+  padding: 15px;
+  background: #eef6eb;
+}
+
+.groceries-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.groceries-product-image span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #398d54;
+  color: white;
+  font-size: 11px;
+}
+
+.groceries-product-info {
+  padding: 17px;
+}
+
+.groceries-product-info > p {
+  color: #599166;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.groceries-product-info h3 {
+  min-height: 42px;
+  font-size: 16px;
+}
+
+.groceries-rating {
+  color: #e6a52d;
+  font-size: 13px;
+}
+
+.groceries-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.groceries-price strong {
+  color: #28633e;
+  font-size: 20px;
+}
+
+.groceries-price del {
+  color: #999;
+  font-size: 13px;
+}
+
+.groceries-add-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #398d54;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.groceries-add-button:hover {
+  background: #22653a;
+}
+
+.groceries-no-results {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+}
+
+.groceries-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 35px 8%;
+  background: #e6f2e5;
+  text-align: center;
+}
+
+.groceries-benefits span {
+  font-size: 30px;
+}
+
+.groceries-benefits h3 {
+  margin: 12px 0 8px;
+}
+
+.groceries-benefits p {
+  color: #627b66;
+}
+
+/* Wishlist heart button */
+
+.groceries-product-image .wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #e63946;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.groceries-product-image .wishlist-btn:hover {
+  transform: scale(1.12);
+  background: white;
+}
+
+@media (max-width: 900px) {
+  .groceries-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .groceries-hero {
+    padding: 40px 7%;
+  }
+
+  .groceries-hero-decoration {
+    display: none;
+  }
+
+  .groceries-container {
+    width: 90%;
+  }
+
+  .groceries-product-grid,
+  .groceries-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .groceries-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
