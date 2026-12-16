@@ -326,3 +326,26 @@ Suggested changes were reviewed, implemented and independently tested during dev
 **ShopSphere – Full-Stack E-Commerce Project**
 
 Developed using React, TypeScript, Node.js, Express.js and MongoDB.
+## 14. Application Screenshots
+
+### Home Page
+![ShopSphere Home Page](screenshots/home.png)
+
+### Product Listing
+![ShopSphere Product Listing](screenshots/products.png)
+
+### Shopping Cart
+![ShopSphere Shopping Cart](screenshots/carts.png)
+
+### Checkout
+![ShopSphere Checkout](screenshots/checkout.png)
+
+### Admin Dashboard
+![ShopSphere Admin Dashboard](screenshots/admin.png)
+### Login Page
+![ShopSphere Login Page](screenshots/login.png)
+
+### User Profile
+![ShopSphere User Profile](screenshots/profile.png)
+### Contact Page
+![ShopSphere Contact Page](screenshots/contact.png)
