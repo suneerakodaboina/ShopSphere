@@ -11,9 +11,13 @@ const orderRoutes = require("./routes/orderRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 
+
 // Middleware
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+  ].filter(Boolean)
 }));
 
 app.use(express.json());
@@ -46,7 +50,7 @@ const startServer = async () => {
   try {
     await connectDB();
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log("MongoDB connected successfully!");
       console.log("Database: ShopSphere");
       console.log(`ShopSphere API running at http://localhost:${PORT}`);
