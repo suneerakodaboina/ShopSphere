@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { API_BASE_URL } from '../config/api'
 import './AdminDashboardPage.css'
 
 type Stats = {
@@ -42,7 +43,7 @@ type Product = {
 
 type DashboardTab = 'overview' | 'orders' | 'products' | 'customers'
 
-const API_URL = 'http://localhost:5000/api/admin'
+const API_URL = `${API_BASE_URL}/api/admin`
 
 function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview')

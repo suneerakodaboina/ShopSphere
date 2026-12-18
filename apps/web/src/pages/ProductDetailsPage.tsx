@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config/api";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCart, type CartProduct } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
@@ -41,7 +42,7 @@ export default function ProductDetailsPage() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/products/${productId}`
+          `${API_BASE_URL}/api/products/${productId}`
         );
 
         const data = await response.json();

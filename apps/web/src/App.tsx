@@ -1,5 +1,5 @@
 import './App.css'
-
+import { API_BASE_URL } from './config/api'
 import {
   BrowserRouter,
   Routes,
@@ -23,7 +23,6 @@ import {
   WishlistProvider,
   useWishlist
 } from './context/WishlistContext'
-
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
@@ -112,7 +111,7 @@ function LoginPage() {
     setError('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/login`,{
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -203,7 +202,7 @@ function RegisterPage() {
     setError('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -360,7 +359,7 @@ useEffect(() => {
       }
 
       const response = await fetch(
-        'http://localhost:5000/api/orders/myorders',
+        `${API_BASE_URL}/api/orders/myorders`,
         {
           method: 'GET',
           headers: {

@@ -1,5 +1,6 @@
 
 import { useState, type FormEvent } from "react";
+import { API_BASE_URL } from "../config/api";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import "./CheckoutPage.css";
@@ -233,7 +234,7 @@ function CheckoutPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        `${API_BASE_URL}/api/orders`,
         {
           method: "POST",
           headers: {

@@ -1,14 +1,31 @@
 # ShopSphere – Full-Stack E-Commerce Platform
 
-**ShopSphere** is a full-stack, multi-category e-commerce web application developed using React, TypeScript, Node.js, Express.js and MongoDB. It provides a shopping experience for customers and an administration dashboard for managing products, orders and customers.
+ShopSphere is a full-stack, multi-category e-commerce web application built using React, TypeScript, Node.js, Express.js, and MongoDB. It provides shopping functionality for customers and administrative features for managing products, orders, and customers.
+
+## Live Demo & Deployment Links
+
+| Service | URL |
+|---|---|
+| GitHub Repository | https://github.com/suneerakodaboina/ShopSphere |
+| Frontend (Vercel) | https://shopsphere-web-eta.vercel.app/ |
+| Backend (Render) | https://shopsphere-68c7.onrender.com |
+| Backend Health Check | https://shopsphere-68c7.onrender.com/api/health |
+| Products API | https://shopsphere-68c7.onrender.com/api/products |
+
+**Deployment platforms:**
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+**Deployment note:** The backend health endpoint responds successfully. Production frontend-to-backend connectivity and production product data still require verification.
 
 ---
 
 ## Project Overview
 
-ShopSphere is designed to demonstrate the development of a complete e-commerce application with frontend and backend integration, database management, authentication, authorization and order processing.
+ShopSphere demonstrates the development of a full-stack e-commerce application with frontend and backend integration, database management, authentication, authorization, and order processing.
 
-The application supports customer shopping activities, secure account access, cart and wishlist management, order placement, stock validation and administrative operations.
+The application supports customer shopping activities, secure account access, cart and wishlist management, order placement, stock validation, and administrative operations.
 
 ## Key Features
 
@@ -32,7 +49,7 @@ The application supports customer shopping activities, secure account access, ca
 
 - Admin authentication and role-based access.
 - Admin dashboard with statistics.
-- View total orders, customers and products.
+- View total orders, customers, and products.
 - View and manage customer orders.
 - Update order status.
 - View product information.
@@ -53,6 +70,7 @@ The application supports customer shopping activities, secure account access, ca
 | API Communication | REST API, HTTP, JSON |
 | Development Tools | VS Code, PowerShell |
 | Version Control | Git, GitHub |
+| Deployment | Vercel, Render |
 
 ---
 
@@ -64,27 +82,24 @@ ShopSphere follows a modular client-server architecture. The frontend communicat
 
 ```mermaid
 flowchart TB
-    USERS["USERS<br/>Customer | Admin"]
+    USERS["Users: Customer / Admin"]
 
-    subgraph FRONTEND["PRESENTATION LAYER"]
-        direction TB
+    subgraph FRONTEND["Presentation Layer"]
         UI["React + TypeScript UI"]
         ROUTER["React Router"]
-        COMPONENTS["Pages & Components"]
-        CONTEXT["Cart & Wishlist Context"]
+        COMPONENTS["Pages and Components"]
+        CONTEXT["Cart and Wishlist Context"]
 
         UI --> ROUTER
         ROUTER --> COMPONENTS
         COMPONENTS <--> CONTEXT
     end
 
-    subgraph BACKEND["APPLICATION LAYER"]
-        direction TB
+    subgraph BACKEND["Application Layer"]
         API["Express.js REST API"]
-        AUTH["JWT Authentication<br/>Authorization Middleware"]
+        AUTH["JWT Authentication and Authorization"]
 
-        subgraph CONTROLLERS["BUSINESS LOGIC"]
-            direction LR
+        subgraph CONTROLLERS["Business Logic"]
             AUTHC["Auth Controller"]
             PRODC["Product Controller"]
             ORDERC["Order Controller"]
@@ -98,15 +113,13 @@ flowchart TB
         AUTH --> ADMINC
     end
 
-    subgraph DATA["DATA ACCESS LAYER"]
-        direction LR
+    subgraph DATA["Data Access Layer"]
         USERMODEL["User Model"]
         PRODUCTMODEL["Product Model"]
         ORDERMODEL["Order Model"]
     end
 
-    subgraph DATABASE["DATABASE LAYER"]
-        direction LR
+    subgraph DATABASE["Database Layer"]
         USERSDB[("Users")]
         PRODUCTSDB[("Products")]
         ORDERSDB[("Orders")]
@@ -133,9 +146,9 @@ flowchart TB
 1. Customers and administrators interact with the React frontend.
 2. The frontend sends HTTP requests to the Express.js REST API.
 3. Authentication middleware verifies protected requests and user permissions.
-4. Controllers process authentication, product, order and administrative operations.
+4. Controllers process authentication, product, order, and administrative operations.
 5. Mongoose models communicate with MongoDB collections.
-6. The backend returns appropriate JSON responses.
+6. The backend returns JSON responses.
 7. The frontend updates the interface based on the received responses.
 
 ---
@@ -149,22 +162,18 @@ ShopSphere/
 │   │
 │   ├── api/
 │   │   ├── config/
-│   │   │
 │   │   ├── controllers/
 │   │   │   ├── authController.js
 │   │   │   ├── productController.js
 │   │   │   ├── orderController.js
 │   │   │   └── adminController.js
-│   │   │
 │   │   ├── middleware/
 │   │   │   ├── authMiddleware.js
 │   │   │   └── adminMiddleware.js
-│   │   │
 │   │   ├── models/
 │   │   │   ├── User.js
 │   │   │   ├── Product.js
 │   │   │   └── Order.js
-│   │   │
 │   │   ├── routes/
 │   │   ├── scripts/
 │   │   ├── server.js
@@ -173,6 +182,7 @@ ShopSphere/
 │   └── web/
 │       ├── public/
 │       ├── src/
+│       │   ├── assets/
 │       │   ├── components/
 │       │   ├── context/
 │       │   ├── data/
@@ -180,10 +190,10 @@ ShopSphere/
 │       │   ├── App.tsx
 │       │   ├── App.css
 │       │   └── main.tsx
-│       │
 │       ├── index.html
 │       └── package.json
 │
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
@@ -199,18 +209,16 @@ Follow these steps to run ShopSphere locally.
 Install the following:
 
 - Node.js and npm
-- MongoDB Community Server
+- MongoDB Community Server or a MongoDB Atlas database
 - Git
 - Visual Studio Code
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/suneerakodaboina/ShopSphere.git
 cd ShopSphere
 ```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
 
 ### Step 2: Install Backend Dependencies
 
@@ -219,7 +227,7 @@ cd apps/api
 npm install
 ```
 
-### Step 3: Configure Environment Variables
+### Step 3: Configure Backend Environment Variables
 
 Create a `.env` file inside the `apps/api/` directory.
 
@@ -229,9 +237,12 @@ Add the following configuration:
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/shopsphere
 JWT_SECRET=your_secure_secret_key
+NODE_ENV=development
 ```
 
-Use a strong, private JWT secret. Never upload your actual `.env` file or credentials to GitHub.
+Use your own MongoDB connection string if you are using MongoDB Atlas.
+
+Never upload actual passwords, database credentials, JWT secrets, or `.env` files to GitHub.
 
 ### Step 4: Start the Backend Server
 
@@ -241,20 +252,33 @@ From the `apps/api` directory, run:
 npm run dev
 ```
 
-Backend API:
+The backend runs at:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-### Step 5: Install Frontend Dependencies
+### Step 5: Configure Frontend Environment Variables
 
-Open another terminal and navigate to:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd ShopSphere/apps/web
+```
+
+Create a `.env` file inside `apps/web/` and add:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+### Step 6: Install Frontend Dependencies
+
+```bash
 npm install
 ```
 
-### Step 6: Start the Frontend
+### Step 7: Start the Frontend
 
 ```bash
 npm run dev
@@ -262,7 +286,7 @@ npm run dev
 
 Open the local URL displayed by Vite in the terminal.
 
-**Note:** Ensure MongoDB is running before starting the backend.
+**Important:** Ensure MongoDB is running and the backend server has connected successfully before testing frontend API functionality.
 
 ---
 
@@ -285,7 +309,7 @@ Protected endpoints require valid authentication and appropriate permissions.
 
 ## Testing and Validation
 
-The application has been tested during development for the following functionality:
+The following functionality was tested during development:
 
 - User registration and login.
 - Guest shopping access.
@@ -298,8 +322,9 @@ The application has been tested during development for the following functionali
 - Prevention of orders exceeding available stock.
 - Admin dashboard statistics and management sections.
 - Frontend production build.
+- Backend health endpoint response.
 
----
+Local functionality and production deployment are separate testing environments. Production integration should be verified independently.
 
 ## Security and Validation
 
@@ -318,12 +343,12 @@ ShopSphere incorporates:
 
 ## Known Limitations
 
-- Payment methods are currently demonstrations; a live payment gateway is not integrated.
+- Payment methods are demonstration options; a live payment gateway is not integrated.
 - Authentication tokens are stored in browser local storage.
 - Additional production security enhancements are required.
-- The application still needs production deployment and automated test coverage.
-
----
+- Production frontend-to-backend connectivity requires further verification.
+- The currently deployed products API returns an empty product list.
+- Automated test coverage needs improvement.
 
 ## Future Enhancements
 
@@ -333,24 +358,64 @@ ShopSphere incorporates:
 - Improve admin product creation and editing workflows.
 - Add automated backend and frontend testing.
 - Improve production security and performance.
-- Deploy the application with a live frontend and backend.
 - Add product reviews and ratings management.
+
+---
+
+## Application Screenshots
+
+Screenshots of the ShopSphere application are available in the `screenshots/` directory.
+
+### Home Page
+
+![ShopSphere Home Page](screenshots/home.png)
+
+### Products Page
+
+![ShopSphere Products Page](screenshots/products.png)
+
+### Cart Page
+
+![ShopSphere Cart Page](screenshots/carts.png)
+
+### Checkout Page
+
+![ShopSphere Checkout Page](screenshots/checkout.png)
+
+### Admin Dashboard
+
+![ShopSphere Admin Dashboard](screenshots/admin.png)
+
+### Login Page
+
+![ShopSphere Login Page](screenshots/login.png)
+
+### Profile Page
+
+![ShopSphere Profile Page](screenshots/profile.png)
+
+### Contact Page
+
+![ShopSphere Contact Page](screenshots/contact.png)
 
 ---
 
 ## AI-Assisted Development Experience
 
-AI-assisted development tools were used to support code review, debugging, implementation planning and understanding application architecture.
+Code0, an AI-powered development tool, was used during ShopSphere development for code reviewing.
 
-Code0 was used for a code review to identify areas requiring improvement, including authentication, order validation and stock management.
+- Used Code0 to review project code.
+- Used its review feedback to identify possible areas for improvement.
+- Considered the suggestions while reviewing the application.
+- Used AI assistance as a support tool for understanding and improving code quality.
 
-Suggested changes were reviewed, implemented and independently tested during development rather than accepted without verification.
-
----
+AI assistance was used as a development support tool. The project implementation and functionality were also worked on and tested during development.
 
 ## Author
 
 **ShopSphere – Full-Stack E-Commerce Project**
 
-Developed using React, TypeScript, Node.js, Express.js and MongoDB.
+GitHub: [suneerakodaboina](https://github.com/suneerakodaboina)
+
+Developed using React, TypeScript, Node.js, Express.js, and MongoDB.
 
